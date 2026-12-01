@@ -33,6 +33,14 @@ public class OrcamentoController {
         return orcamentoService.atualizarStatus(id, novoStatus);
     }
 
+    @PatchMapping("/{id}/datas")
+    public Orcamento atualizarDatas(
+            @PathVariable Long id,
+            @RequestBody OrcamentosDatasDTO datas
+    ){
+        return orcamentoService.atualizarDatas(id, datas);
+    }
+
     @GetMapping("/{id}")
     public Orcamento busca(
             @PathVariable Long id

@@ -2,6 +2,7 @@ package br.com.lukas.pisos_api.orcamento;
 
 import jakarta.persistence.*;
 import java.math.BigDecimal;
+import java.time.LocalDate;
 
 @Entity
 public class Orcamento {
@@ -13,6 +14,42 @@ public class Orcamento {
     private String endereco;
     private Float metragem;
     private BigDecimal valor;
+    private LocalDate dataCriacao;
+    private LocalDate dataVisita;
+    private LocalDate dataInicio;
+    private LocalDate dataFinalizacao;
+
+    public LocalDate getDataCriacao() {
+        return dataCriacao;
+    }
+
+    public void setDataCriacao(LocalDate dataCriacao) {
+        this.dataCriacao = dataCriacao;
+    }
+
+    public LocalDate getDataVisita() {
+        return dataVisita;
+    }
+
+    public void setDataVisita(LocalDate dataVisita) {
+        this.dataVisita = dataVisita;
+    }
+
+    public LocalDate getDataInicio() {
+        return dataInicio;
+    }
+
+    public void setDataInicio(LocalDate dataInicio) {
+        this.dataInicio = dataInicio;
+    }
+
+    public LocalDate getDataFinalizacao() {
+        return dataFinalizacao;
+    }
+
+    public void setDataFinalizacao(LocalDate dataFinalizacao) {
+        this.dataFinalizacao = dataFinalizacao;
+    }
 
     public enum Servico {
         RASPAGEM,
@@ -23,10 +60,11 @@ public class Orcamento {
     private Servico tipoServico;
 
     public enum StatusOrcamento{
-         PENDENTE,
-         APROVADO,
-         EM_ANDAMENTO,
-         FINALIZADO
+         PENDENTE, //Visita Pendente
+         AGENDADO, //Visita Agendada
+         INICIADO, //Obra Iniciada
+         CONCLUIDO, //Obra Concluida
+         CANCELADO  //Cancelado
     }
     @Enumerated(EnumType.STRING)
     private StatusOrcamento statusOrcamento;

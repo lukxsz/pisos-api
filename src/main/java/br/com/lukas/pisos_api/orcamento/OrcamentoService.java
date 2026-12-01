@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 import java.math.BigDecimal;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -32,6 +33,7 @@ public class OrcamentoService{
         orcamento.setMetragem(dados.metragem());
         orcamento.setTipoProduto(dados.tipoProduto());
         orcamento.setStatusOrcamento(Orcamento.StatusOrcamento.PENDENTE);
+        orcamento.setDataCriacao(LocalDate.now());
 
         double valorServico = tabelaPrecoServico(orcamento.getTipoServico());
         double valorProduto = tabelaPrecoProduto(orcamento.getTipoProduto());
@@ -61,6 +63,15 @@ public class OrcamentoService{
     public Orcamento atualizarStatus(Long id, Orcamento.StatusOrcamento novoStatus){
         Orcamento orcamento = orcamentoRepository.findById(id).orElseThrow();
         orcamento.setStatusOrcamento(novoStatus);
+        return orcamentoRepository.save(orcamento);
+    }
+
+    public Orcamento atualizarDatas(Long id, OrcamentosDatasDTO datas){
+        Orcamento orcamento = orcamentoRepository.findById(id).orElseThrow();
+        orcamento.setDataVisita(datas.dataVisita());
+        orcamento.setDataInicio(datas.dataInicio());
+        orcamento.setDataFinalizacao(datas.dataFinalizacao());
+
         return orcamentoRepository.save(orcamento);
     }
 
