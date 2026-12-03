@@ -6,7 +6,6 @@ import jakarta.validation.constraints.NotNull;
 import java.time.LocalDate;
 
 public record OrcamentosDatasDTO(
-     LocalDate dataCriacao,
      LocalDate dataVisita,
      LocalDate dataInicio,
      LocalDate dataFinalizacao
