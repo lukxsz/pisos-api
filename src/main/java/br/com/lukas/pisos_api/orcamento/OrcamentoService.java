@@ -75,10 +75,16 @@ public class OrcamentoService{
         return orcamentoRepository.save(orcamento);
     }
 
+    public Orcamento adicionarResponsavelObra(Long id, OrcamentoResponsavelDTO responsavel){
+        Orcamento orcamento = orcamentoRepository.findById(id).orElseThrow();
+        orcamento.setRaspador(responsavel.responsavelObra());
+
+        return orcamentoRepository.save(orcamento);
+    }
+
     public Orcamento buscarOrcamento(Long id){
         return orcamentoRepository.findById(id).orElseThrow();
     }
-
     public void deletarOrcamento(Long id){
         orcamentoRepository.deleteById(id);
     }

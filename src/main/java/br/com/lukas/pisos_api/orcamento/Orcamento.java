@@ -19,6 +19,16 @@ public class Orcamento {
     private LocalDate dataInicio;
     private LocalDate dataFinalizacao;
 
+    public String getRaspador() {
+        return raspador;
+    }
+
+    public void setRaspador(String raspador) {
+        this.raspador = raspador;
+    }
+
+    private String raspador;
+
     public LocalDate getDataCriacao() {
         return dataCriacao;
     }

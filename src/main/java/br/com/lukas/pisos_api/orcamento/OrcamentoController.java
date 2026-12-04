@@ -25,6 +25,14 @@ public class OrcamentoController {
         return orcamentoService.criarOrcamento(dados);
     }
 
+    @PatchMapping("/{id}/responsavel")
+    public Orcamento responsavel(
+            @PathVariable Long id,
+            @RequestBody OrcamentoResponsavelDTO responsavel
+    ){
+        return orcamentoService.adicionarResponsavelObra(id, responsavel);
+    }
+
     @PatchMapping("/{id}/status")
     public Orcamento atualizarStatus(
             @PathVariable Long id,
